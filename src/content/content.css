@@ -1,0 +1,92 @@
+/* ============================================================
+   AinReply — Content Script Global CSS
+   Styles for the AinReply button injected into X.com tweet actions.
+   This file is injected globally (not in Shadow DOM).
+   ============================================================ */
+
+/* ---- AinReply Button Wrapper ---- */
+.ainreply-btn-wrapper {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---- AinReply Button ---- */
+.ainreply-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover state */
+.ainreply-btn:hover {
+  color: #12b2e5;
+  background: rgba(18, 178, 229, 0.1);
+  border-color: rgba(18, 178, 229, 0.25);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 12px rgba(18, 178, 229, 0.2);
+}
+
+/* Active/click state */
+.ainreply-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Icon */
+.ainreply-btn__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.ainreply-btn:hover .ainreply-btn__icon {
+  transform: rotate(20deg) scale(1.1);
+}
+
+/* Label text */
+.ainreply-btn__text {
+  font-size: 13px;
+  letter-spacing: -0.1px;
+}
+
+/* Ripple effect on click */
+.ainreply-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(18, 178, 229, 0.3) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.ainreply-btn:active::after {
+  opacity: 1;
+  transform: scale(2);
+  transition: 0s;
+}
+
+/* Twitter dark/light mode compatibility — X uses both */
+[data-theme="light"] .ainreply-btn {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="light"] .ainreply-btn:hover {
+  color: #0589bb;
+  background: rgba(18, 178, 229, 0.08);
+}

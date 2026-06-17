@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#12b2e5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e0f5ff;stop-opacity:0.9" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background rounded rectangle -->
+  <rect width="128" height="128" rx="28" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle gloss overlay -->
+  <rect width="128" height="64" rx="28" fill="rgba(255,255,255,0.06)"/>
+  
+  <!-- Star/sparkle icon centered -->
+  <path d="M64 18 L68.5 45.5 L94 40 L76.5 64 L94 88 L68.5 82.5 L64 110 L59.5 82.5 L34 88 L51.5 64 L34 40 L59.5 45.5 Z" 
+        fill="url(#starGrad)" 
+        filter="drop-shadow(0 2px 8px rgba(0,0,0,0.3))"/>
+</svg>
